@@ -30,6 +30,9 @@ defineEmits(['toggle-theme', 'refresh', 'apply-user', 'toggle-token', 'update:to
     </nav>
 
     <div class="nav-right">
+      <span class="online-pill" title="GitHub API 连接状态">
+        <span class="online-dot"></span>online
+      </span>
       <div class="user-switch">
         <input
           :value="newUsername"
@@ -59,11 +62,12 @@ defineEmits(['toggle-theme', 'refresh', 'apply-user', 'toggle-token', 'update:to
       <span class="token-label">🔑 github token</span>
       <input
         class="token-input"
-        type="password"
+        type="text"
+        spellcheck="false"
         :value="tokenValue"
         @input="$emit('update:tokenValue', $event.target.value)"
         @keyup.enter="$emit('save-token')"
-        placeholder="ghp_… 留空清除 · 只存本机浏览器"
+        placeholder="gho_… / ghp_… 留空清除 · 只存本机浏览器"
       />
       <button class="btn primary" @click="$emit('save-token')">保存</button>
       <a class="token-help" href="https://github.com/settings/tokens" target="_blank" rel="noopener">去生成 ↗</a>

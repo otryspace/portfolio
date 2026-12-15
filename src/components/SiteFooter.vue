@@ -20,6 +20,10 @@ defineProps({ username: String })
         designed &amp; built by <span class="grad-text">{{ SITE.name }}</span>
         · <span class="dim">loosely coded with vue + vite</span>
       </p>
+      <p class="footer-status">
+        <span class="online-dot"></span>
+        all systems nominal · <span class="blink">▮</span>
+      </p>
     </div>
   </footer>
 </template>

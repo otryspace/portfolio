@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed, onMounted, watch } from 'vue'
+import { ref, reactive, computed, onMounted, watch } from 'vue'
 import RepoCard from './components/RepoCard.vue'
 import ActivityFeed from './components/ActivityFeed.vue'
 import SiteNav from './components/SiteNav.vue'
@@ -122,6 +122,7 @@ onMounted(() => {
   document.documentElement.setAttribute('data-theme', theme.value)
   newUsername.value = username.value
   loadData(username.value)
+  scrambleTo(SITE.heroTitle[1])
 })
 
 /* ---------- 派生数据 ---------- */
@@ -206,6 +207,61 @@ const filteredRepos = computed(() => {
   }
   return [...list].sort(sorters[sortBy.value])
 })
+
+/* ---------- 科幻层：标题解码动画 ---------- */
+const SCRAMBLE_CHARS = '!<>-_/[]{}=+*^?#01'
+const decodedTitle = ref(SITE.heroTitle[1])
+let scrambleTimer = null
+
+function scrambleTo(text) {
+  clearInterval(scrambleTimer)
+  const total = 26
+  let frame = 0
+  scrambleTimer = setInterval(() => {
+    frame++
+    const progress = frame / total
+    decodedTitle.value = text
+      .split('')
+      .map((c, i) => {
+        if (c === ' ' || i / text.length < progress - 0.15) return c
+        return SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)]
+      })
+      .join('')
+    if (frame >= total) {
+      decodedTitle.value = text
+      clearInterval(scrambleTimer)
+    }
+  }, 45)
+}
+
+/* ---------- 科幻层：数字滚动 ---------- */
+const shownNums = reactive({ repos: 0, stars: 0, forks: 0, followers: 0 })
+
+function countTo(key, target) {
+  if (target == null) return
+  const from = shownNums[key]
+  if (from === target) return
+  const start = performance.now()
+  const dur = 900
+  function step(now) {
+    const t = Math.min(1, (now - start) / dur)
+    const eased = 1 - Math.pow(1 - t, 3)
+    shownNums[key] = Math.round(from + (target - from) * eased)
+    if (t < 1) requestAnimationFrame(step)
+  }
+  requestAnimationFrame(step)
+}
+
+watch(
+  [() => repos.value.length, totalStars, totalForks, () => profile.value?.followers],
+  ([r, s, f, fl]) => {
+    countTo('repos', r)
+    countTo('stars', s)
+    countTo('forks', f)
+    countTo('followers', fl ?? 0)
+  },
+  { immediate: true }
+)
 </script>
 
 <template>
@@ -245,7 +301,7 @@ const filteredRepos = computed(() => {
           <div class="hero-kicker"><span class="kicker-line"></span>{{ SITE.tagline }}</div>
           <h1 class="hero-title">
             {{ SITE.heroTitle[0] }}
-            <span class="grad-text">{{ SITE.heroTitle[1] }}</span>
+            <span class="grad-text">{{ decodedTitle }}</span>
           </h1>
           <p class="hero-sub">{{ profile?.bio || SITE.heroSubtitle }}</p>
 
@@ -272,19 +328,19 @@ const filteredRepos = computed(() => {
 
       <div class="hero-stats">
         <div class="hstat">
-          <div class="hnum">{{ repos.length }}</div>
+          <div class="hnum">{{ shownNums.repos }}</div>
           <div class="hlabel">repositories</div>
         </div>
         <div class="hstat">
-          <div class="hnum"><span class="star-mark">★</span>{{ totalStars }}</div>
+          <div class="hnum"><span class="star-mark">★</span>{{ shownNums.stars }}</div>
           <div class="hlabel">stars earned</div>
         </div>
         <div class="hstat">
-          <div class="hnum">{{ totalForks }}</div>
+          <div class="hnum">{{ shownNums.forks }}</div>
           <div class="hlabel">forks</div>
         </div>
         <div class="hstat">
-          <div class="hnum">{{ profile?.followers ?? '—' }}</div>
+          <div class="hnum">{{ profile ? shownNums.followers : '—' }}</div>
           <div class="hlabel">followers</div>
         </div>
       </div>
