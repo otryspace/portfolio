@@ -370,6 +370,7 @@ watch(
     <div class="label-row" id="projects">
       <span class="section-num">01</span>
       <span class="section-label">projects</span>
+      <span class="label-rule"></span>
       <span class="label-count">{{ filteredRepos.length }}/{{ repos.length }}</span>
     </div>
 
@@ -435,6 +436,7 @@ watch(
     <div class="label-row" id="activity">
       <span class="section-num">02</span>
       <span class="section-label">activity</span>
+      <span class="label-rule"></span>
       <span class="label-count">最近 90 天</span>
     </div>
     <section class="wrap activity-section">
