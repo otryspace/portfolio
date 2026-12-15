@@ -192,6 +192,50 @@ a { color: var(--accent); }
   align-items: center;
   gap: 8px;
 }
+
+/* ---------- Token 输入条 ---------- */
+.token-btn.on { border-color: var(--accent); color: var(--accent); }
+.token-bar {
+  position: sticky;
+  top: 64px;
+  z-index: 9;
+  background: var(--bg-header);
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 0;
+}
+.token-inner {
+  max-width: var(--width);
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+.token-label { color: var(--faint); white-space: nowrap; font-size: 12.5px; }
+.token-input {
+  flex: 1;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  font-size: 12.5px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.token-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.token-help {
+  color: var(--faint);
+  text-decoration: none;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.token-help:hover { color: var(--accent); }
 .user-switch { display: flex; align-items: center; gap: 8px; font-size: 13px; }
 .user-switch input {
   width: 140px;

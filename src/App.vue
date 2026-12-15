@@ -28,6 +28,23 @@ watch(theme, (t) => {
 /* ---------- 数据获取 ---------- */
 const cacheKey = (u) => `gh-cache:${u}`
 
+// GitHub token（可选）：存在浏览器 localStorage，限额 60 → 5000 次/小时
+const token = ref(localStorage.getItem('gh-token') || '')
+const tokenInput = ref(token.value)
+const showTokenBox = ref(false)
+
+function applyToken() {
+  saveToken(tokenInput.value)
+  showTokenBox.value = false
+  loadData(username.value, true)
+}
+
+function saveToken(t) {
+  token.value = t.trim()
+  if (token.value) localStorage.setItem('gh-token', token.value)
+  else localStorage.removeItem('gh-token')
+}
+
 function readCache(u, allowStale = false) {
   try {
     const raw = localStorage.getItem(cacheKey(u))
@@ -39,9 +56,9 @@ function readCache(u, allowStale = false) {
 }
 
 async function ghFetch(path) {
-  const res = await fetch(API_BASE + path, {
-    headers: { Accept: 'application/vnd.github+json' },
-  })
+  const headers = { Accept: 'application/vnd.github+json' }
+  if (token.value) headers.Authorization = `Bearer ${token.value}`
+  const res = await fetch(API_BASE + path, { headers })
   if (!res.ok) throw new Error(`GitHub API 返回 ${res.status}`)
   return res.json()
 }
@@ -198,10 +215,15 @@ const filteredRepos = computed(() => {
       :theme="theme"
       :username="username"
       :active-section="activeSection"
+      :has-token="!!token"
+      :show-token="showTokenBox"
+      v-model:token-value="tokenInput"
       v-model:new-username="newUsername"
       @toggle-theme="theme = theme === 'dark' ? 'light' : 'dark'"
       @refresh="loadData(username, true)"
       @apply-user="applyUser($event)"
+      @toggle-token="showTokenBox = !showTokenBox"
+      @save-token="applyToken"
     />
 
     <!-- ============ Hero 首屏 ============ -->

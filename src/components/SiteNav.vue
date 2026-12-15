@@ -6,8 +6,11 @@ defineProps({
   username: String,
   newUsername: { type: String, default: '' },
   activeSection: { type: String, default: 'top' },
+  hasToken: Boolean,
+  showToken: Boolean,
+  tokenValue: { type: String, default: '' },
 })
-defineEmits(['toggle-theme', 'refresh', 'apply-user'])
+defineEmits(['toggle-theme', 'refresh', 'apply-user', 'toggle-token', 'update:tokenValue', 'save-token'])
 </script>
 
 <template>
@@ -37,10 +40,33 @@ defineEmits(['toggle-theme', 'refresh', 'apply-user'])
         />
         <button class="btn primary" @click="$emit('apply-user', newUsername)">go</button>
       </div>
+      <button
+        class="btn token-btn"
+        :class="{ on: hasToken }"
+        title="GitHub Token（解除 API 限流）"
+        @click="$emit('toggle-token')"
+      >🔑</button>
       <button class="btn" title="刷新数据" @click="$emit('refresh')">⟳</button>
       <button class="btn" :title="theme === 'dark' ? '亮色' : '暗色'" @click="$emit('toggle-theme')">
         {{ theme === 'dark' ? '☀' : '☾' }}
       </button>
     </div>
   </header>
+
+  <!-- Token 输入条 -->
+  <div v-if="showToken" class="token-bar">
+    <div class="token-inner">
+      <span class="token-label">🔑 github token</span>
+      <input
+        class="token-input"
+        type="password"
+        :value="tokenValue"
+        @input="$emit('update:tokenValue', $event.target.value)"
+        @keyup.enter="$emit('save-token')"
+        placeholder="ghp_… 留空清除 · 只存本机浏览器"
+      />
+      <button class="btn primary" @click="$emit('save-token')">保存</button>
+      <a class="token-help" href="https://github.com/settings/tokens" target="_blank" rel="noopener">去生成 ↗</a>
+    </div>
+  </div>
 </template>
