@@ -318,7 +318,7 @@ watch(
         <div class="hero-text">
           <div class="hero-kicker"><span class="kicker-line"></span>{{ SITE.tagline }}</div>
           <h1 class="hero-title">
-            {{ SITE.heroTitle[0] }}
+            <span class="hero-title-pre">{{ SITE.heroTitle[0] }}</span>
             <span class="grad-text">{{ decodedTitle }}</span>
           </h1>
           <p class="hero-sub">{{ profile?.bio || SITE.heroSubtitle }}</p>

@@ -22,7 +22,14 @@ const timeAgo = computed(() => {
 </script>
 
 <template>
-  <a class="repo-card" :href="repo.html_url" target="_blank" rel="noopener">
+  <a
+    class="repo-card"
+    :href="repo.html_url"
+    target="_blank"
+    rel="noopener"
+    :style="{ '--lang-color': color || 'var(--border-strong)' }"
+  >
+    <span class="rc-langline"></span>
     <div class="rc-top">
       <span class="rc-no">{{ no }}</span>
       <span v-if="repo.fork" class="badge">fork</span>
