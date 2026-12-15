@@ -1,0 +1,41 @@
+{
+  "ts": 1797356801000,
+  "profile": {
+    "login": "otryspace",
+    "name": null,
+    "html_url": "https://github.com/otryspace",
+    "avatar_url": "https://avatars.githubusercontent.com/u/366104045?v=4",
+    "created_at": "2026-12-07T15:41:00Z",
+    "followers": 0,
+    "public_repos": 1,
+    "bio": null
+  },
+  "repos": [
+    {
+      "id": 1498107382,
+      "name": "portfolio",
+      "description": "A GitHub-powered personal portfolio site - Vue 3 + Vite",
+      "language": "Vue",
+      "html_url": "https://github.com/otryspace/portfolio",
+      "fork": false,
+      "topics": [],
+      "pushed_at": "2026-12-15T17:31:52Z",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "open_issues_count": 0
+    }
+  ],
+  "events": [
+    {
+      "id": "23573714255",
+      "type": "WatchEvent",
+      "created_at": "2026-12-15T17:27:10Z",
+      "repo": {
+        "name": "otryspace/portfolio"
+      },
+      "payload": {
+        "action": "started"
+      }
+    }
+  ]
+}

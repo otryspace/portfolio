@@ -1,14 +1,13 @@
 <script setup>
+import { Book, ArrowUpRight, Star, GitFork, CircleDot } from '@lucide/vue'
 import { computed } from 'vue'
 import { langColor } from '../langColors.js'
 
 const props = defineProps({
   repo: Object,
-  index: { type: Number, default: 0 },
 })
 
 const color = computed(() => (props.repo.language ? langColor(props.repo.language) : ''))
-const no = computed(() => String(props.index + 1).padStart(2, '0'))
 
 const timeAgo = computed(() => {
   const d = new Date(props.repo.pushed_at)
@@ -22,36 +21,18 @@ const timeAgo = computed(() => {
 </script>
 
 <template>
-  <a
-    class="repo-card"
-    :href="repo.html_url"
-    target="_blank"
-    rel="noopener"
-    :style="{ '--lang-color': color || 'var(--border-strong)' }"
-  >
-    <span class="rc-langline"></span>
-    <div class="rc-top">
-      <span class="rc-no">{{ no }}</span>
-      <span v-if="repo.fork" class="badge">fork</span>
-      <span class="rc-arrow">↗</span>
-    </div>
-    <h3 class="name">{{ repo.name }}</h3>
-    <p class="desc">{{ repo.description || '暂无描述' }}</p>
-    <div class="badges">
-      <span v-if="repo.language" class="badge">
-        <span class="dot" :style="{ background: color }"></span>{{ repo.language }}
-      </span>
-      <span v-for="t in (repo.topics || []).slice(0, 2)" :key="t" class="badge"># {{ t }}</span>
+  <a class="repo-card" :href="repo.html_url" target="_blank" rel="noopener">
+    <h3><Book />{{ repo.name }}<small v-if="repo.fork">Fork</small><ArrowUpRight /></h3>
+    <p>{{ repo.description || '暂无描述' }}</p>
+    <div v-if="repo.topics?.length" class="topics">
+      <span v-for="t in repo.topics.slice(0, 4)" :key="t">{{ t }}</span>
     </div>
     <div class="meta">
-      <span class="item" title="stars">
-        <span class="star-icon">★</span> <b>{{ repo.stargazers_count }}</b>
-      </span>
-      <span class="item" title="forks">⑃ <b>{{ repo.forks_count }}</b></span>
-      <span v-if="repo.open_issues_count" class="item" title="open issues">
-        ◉ <b>{{ repo.open_issues_count }}</b>
-      </span>
-      <span class="time">{{ timeAgo }}</span>
+      <span v-if="repo.language"><i class="dot" :style="{ background: color }"></i>{{ repo.language }}</span>
+      <span title="Stars"><Star />{{ repo.stargazers_count }}</span>
+      <span title="Forks"><GitFork />{{ repo.forks_count }}</span>
+      <span v-if="repo.open_issues_count" title="Issues"><CircleDot />{{ repo.open_issues_count }}</span>
+      <time>{{ timeAgo }}更新</time>
     </div>
   </a>
 </template>

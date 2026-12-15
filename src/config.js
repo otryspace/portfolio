@@ -7,7 +7,7 @@ export const SITE = {
   logoText: 'ot',               // logo 里的字母
   tagline: '代码 × 创造',        // logo 旁的小字
   heroTitle: ['你好，我是', 'otryspase'],   // 首屏大标题（第二行渐变）
-  heroSubtitle: '一个喜欢把想法变成代码的人。这里收录了我开源的项目、写过的代码和最近的动态。',
+  heroSubtitle: '喜欢把想法变成代码。这里记录我的开源项目与日常开发。',
   aboutTitle: '关于我',
   aboutText: '热爱折腾开源与全栈开发，GitHub 上的每个仓库都是一次尝试。',
 }
