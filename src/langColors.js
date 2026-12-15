@@ -1,0 +1,41 @@
+// 常见语言的颜色（取自 github-linguist 风格的配色）
+const COLORS = {
+  JavaScript: '#f1e05a',
+  TypeScript: '#3178c6',
+  Vue: '#41b883',
+  Python: '#3572A5',
+  Java: '#b07219',
+  'C#': '#178600',
+  'C++': '#f34b7d',
+  C: '#555555',
+  Go: '#00ADD8',
+  Rust: '#dea584',
+  PHP: '#4F5D95',
+  Ruby: '#701516',
+  Swift: '#F05138',
+  Kotlin: '#A97BFF',
+  Dart: '#00B4AB',
+  HTML: '#e34c26',
+  CSS: '#663399',
+  SCSS: '#c6538c',
+  Shell: '#89e051',
+  PowerShell: '#012456',
+  Batchfile: '#C1F12E',
+  Lua: '#000080',
+  'Jupyter Notebook': '#DA5B0B',
+  Makefile: '#427819',
+  Dockerfile: '#384d54',
+  Markdown: '#083fa1',
+  JSON: '#292929',
+  YAML: '#cb171e',
+  GLSL: '#5686a5',
+  CMake: '#da3434',
+  GDScript: '#355570',
+  CHeader: '#f34b7d',
+  Assembly: '#6e4c13',
+  'Visual Basic .NET': '#945db7',
+}
+
+export function langColor(lang) {
+  return COLORS[lang] || '#8b949e'
+}
