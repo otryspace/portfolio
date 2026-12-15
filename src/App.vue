@@ -2,6 +2,8 @@
 import { ref, reactive, computed, onMounted, watch } from 'vue'
 import RepoCard from './components/RepoCard.vue'
 import ActivityFeed from './components/ActivityFeed.vue'
+import ActivityHeatmap from './components/ActivityHeatmap.vue'
+import CommandPalette from './components/CommandPalette.vue'
 import SiteNav from './components/SiteNav.vue'
 import SiteFooter from './components/SiteFooter.vue'
 import { langColor } from './langColors.js'
@@ -123,7 +125,22 @@ onMounted(() => {
   newUsername.value = username.value
   loadData(username.value)
   scrambleTo(SITE.heroTitle[1])
+  window.addEventListener('keydown', onGlobalKey)
 })
+
+/* ---------- ⌘K 命令面板 ---------- */
+const paletteOpen = ref(false)
+
+function onGlobalKey(e) {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+    e.preventDefault()
+    paletteOpen.value = !paletteOpen.value
+  }
+}
+
+function gotoSection(id) {
+  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+}
 
 /* ---------- 派生数据 ---------- */
 const totalStars = computed(() => repos.value.reduce((s, r) => s + r.stargazers_count, 0))
@@ -280,6 +297,7 @@ watch(
       @apply-user="applyUser($event)"
       @toggle-token="showTokenBox = !showTokenBox"
       @save-token="applyToken"
+      @open-palette="paletteOpen = true"
     />
 
     <!-- ============ Hero 首屏 ============ -->
@@ -420,10 +438,23 @@ watch(
       <span class="label-count">最近 90 天</span>
     </div>
     <section class="wrap activity-section">
+      <ActivityHeatmap :events="events" />
       <ActivityFeed :events="events" :loading="loading" :username="username" />
     </section>
 
     <!-- ============ 页脚 ============ -->
     <SiteFooter :username="username" />
+
+    <!-- ============ ⌘K 命令面板 ============ -->
+    <CommandPalette
+      :open="paletteOpen"
+      :username="username"
+      @close="paletteOpen = false"
+      @goto="gotoSection($event)"
+      @toggle-theme="theme = theme === 'dark' ? 'light' : 'dark'"
+      @refresh="loadData(username, true)"
+      @open-token="showTokenBox = true; paletteOpen = false"
+      @apply-user="applyUser($event)"
+    />
   </div>
 </template>

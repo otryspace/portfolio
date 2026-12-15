@@ -10,7 +10,7 @@ defineProps({
   showToken: Boolean,
   tokenValue: { type: String, default: '' },
 })
-defineEmits(['toggle-theme', 'refresh', 'apply-user', 'toggle-token', 'update:tokenValue', 'save-token'])
+defineEmits(['toggle-theme', 'refresh', 'apply-user', 'toggle-token', 'update:tokenValue', 'save-token', 'open-palette'])
 </script>
 
 <template>
@@ -43,6 +43,11 @@ defineEmits(['toggle-theme', 'refresh', 'apply-user', 'toggle-token', 'update:to
         />
         <button class="btn primary" @click="$emit('apply-user', newUsername)">go</button>
       </div>
+      <button
+        class="btn kbd-btn"
+        title="命令面板 (Ctrl+K)"
+        @click="$emit('open-palette')"
+      >⌘K</button>
       <button
         class="btn token-btn"
         :class="{ on: hasToken }"

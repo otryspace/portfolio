@@ -861,6 +861,174 @@ a.meta-item:hover { color: var(--accent); }
   font-size: 13px;
 }
 
+/* ============================================
+   活动热力图
+   ============================================ */
+:root[data-theme='light'] { --hm-0: #ecebe6; }
+:root[data-theme='dark'] { --hm-0: #1a1e25; }
+
+.heatmap-card {
+  padding: 18px 20px 14px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 14px;
+  position: relative;
+  overflow: hidden;
+}
+.heatmap-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 18px; right: 18px;
+  height: 1px;
+  background: var(--grad);
+  opacity: 0.5;
+}
+.heatmap-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  font-size: 12px;
+}
+.heatmap-title {
+  color: var(--accent);
+  font-weight: 600;
+  text-shadow: 0 0 12px var(--glow);
+}
+.heatmap-total { color: var(--faint); font-size: 11px; }
+.heatmap-grid {
+  display: grid;
+  grid-template-rows: repeat(7, 11px);
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 3.5px;
+}
+.hm-cell {
+  border-radius: 3px;
+  border: 1px solid var(--border);
+  transition: transform 0.1s;
+}
+.hm-cell:hover { transform: scale(1.25); border-color: var(--accent); }
+.hm-cell.is-future { border-color: transparent; opacity: 0.35; }
+.heatmap-legend {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  justify-content: flex-end;
+  margin-top: 10px;
+  font-size: 10.5px;
+}
+.heatmap-legend .lg { width: 10px; height: 10px; }
+.heatmap-legend .dim { margin: 0 4px; }
+
+/* ============================================
+   ⌘K 命令面板
+   ============================================ */
+.palette-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(4, 6, 10, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  justify-content: center;
+  padding-top: 14vh;
+}
+.palette {
+  width: min(520px, calc(100vw - 40px));
+  height: fit-content;
+  max-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5), 0 0 40px var(--accent-soft);
+  overflow: hidden;
+}
+.palette-input-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.palette-prompt {
+  color: var(--accent);
+  font-weight: 700;
+  text-shadow: 0 0 10px var(--glow);
+}
+.palette-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-size: 14px;
+}
+.palette-input:focus { outline: none; }
+.palette-input::placeholder { color: var(--faint); }
+.palette-kbd {
+  font-size: 10.5px;
+  color: var(--faint);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 2px 7px;
+}
+.palette-list {
+  list-style: none;
+  margin: 0;
+  padding: 6px;
+  overflow-y: auto;
+}
+.palette-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+}
+.palette-item.sel {
+  background: var(--accent-soft);
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+.palette-item-label { color: var(--text); }
+.palette-item.sel .palette-item-label { color: var(--accent); }
+.palette-item-hint {
+  font-size: 10.5px;
+  color: var(--faint);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 1px 8px;
+}
+.palette-empty {
+  padding: 18px 12px;
+  text-align: center;
+  color: var(--faint);
+  font-size: 12.5px;
+}
+.palette-foot {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 9px 16px;
+  border-top: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--muted);
+}
+.palette-foot kbd {
+  font-size: 10px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1px 5px;
+  margin-right: 3px;
+}
+.palette-foot .dim { margin-left: auto; }
+
 /* ---------- 页脚 ---------- */
 .site-footer {
   border-top: 1px solid var(--border);
@@ -901,7 +1069,8 @@ a.meta-item:hover { color: var(--accent); }
 @media (max-width: 720px) {
   .nav { padding: 0 16px; gap: 10px; }
   .logo-name { display: none; }
-  .user-switch input { width: 100px; }
+  .nav-links { display: none; }
+  .online-pill, .kbd-btn, .user-switch { display: none; }
   .hero { padding: 44px 20px 8px; }
   .hero-inner { gap: 18px; align-items: flex-start; }
   .hero-avatar { width: 72px; height: 72px; border-radius: 14px; }
